@@ -10,17 +10,17 @@ Every dot on the map is a real project waiting to connect to Great Britain's tra
 
 Screenshots from one play-through of the English version (the game deals a different set of projects each time).
 
-![Game screen in 2028: a card for a 78 MW battery project is open over the map of Great Britain, showing its stage, a 90% build odds bar and an Approve button; the panel on the right shows room left this year and Scotland's export cap](shot-1-choose.png)
+![Game screen in 2028: a card for a 50 MW battery project is open over the map of Great Britain, showing its contracted year 2026, its stage (building), a 100% build odds bar and an Approve button; the panel on the right shows room left this year and Scotland's export cap](shot-1-choose.png)
 
-**1. Choose.** Tap a dot to open the project: name, connection site, size, stage and the odds of it being built (a game setting, see below). The right-hand panel shows how much room is left this year and how much of Scotland's export cap is used. 点一个圆点看项目，右边是今年还剩多少位置。
+**1. Choose.** Tap a dot to open the project: technology, contracted year, name, connection site, size, stage and the odds of it being built (a game setting, see below). The right-hand panel shows how much room is left this year and how much of Scotland's export cap is used. 点一个圆点看项目，右边是今年还剩多少位置。
 
-![Map at the end of 2029: wind turbines, solar panels and batteries are drawn where projects were built, joined by lines to lit cities such as Glasgow, Edinburgh, Newcastle and London; counters read 0.7 GW connected and 0.0 GW left empty](shot-2-year-end.png)
+![Map at the end of 2029: batteries are drawn where projects were built, joined by lines to the lit cities Aberdeen, Glasgow, Manchester and Norwich; a dashed crossed square near Norwich marks a stalled project; counters read 1.0 GW connected and 0.4 GW left empty](shot-2-year-end.png)
 
-**2. End the year.** Projects that get built are drawn where they stand, and a line carries power to the nearest city, which lights up and shows its name. The dashed line is the Scotland to England boundary (B6). 年底建成的项目立在原地，电流向最近的城市。
+**2. End the year.** Projects that get built are drawn where they stand, and a line carries power to the nearest city, which lights up and shows its name. A dashed crossed square is a project that was given a place and then stalled. The dashed line is the Scotland to England boundary (B6). 年底建成的项目立在原地，电流向最近的城市；打叉的小方框是批了却烂尾的项目。
 
-![End screen with three maps side by side: under the old rule 1.1 GW connected and 0.5 GW left empty, the player 1.2 GW and 0.0 GW, under the new rule 1.2 GW and 0.2 GW](shot-3-three-maps.png)
+![End screen with three maps side by side: under the old rule (earliest contracted year first) 0.8 GW connected and 1.0 GW left empty, the player 1.1 GW and 0.4 GW, under the new rule (most advanced first) 1.1 GW and 0.6 GW](shot-3-three-maps.png)
 
-**3. Compare.** After four years, three maps of the same projects with the same luck: the old first-come rule, your choices and the new first-ready rule. A small crossed square marks a project that was given a place and then stalled. 四年后三张地图并排：旧规矩、你、新规矩；打叉的小方框是批了却烂尾的项目。
+**3. Compare.** After four years, three maps with the same projects and the same luck: the old rule (earliest contracted year first, no readiness check), your choices, and the new rule (most advanced stage first, Gate 2 required after the reform). 四年后三张地图并排：旧规矩（合同年份早的先批）、你、新规矩（进度靠前的先批）。
 
 ## What is real data
 
@@ -39,14 +39,17 @@ Screenshots from one play-through of the English version (the game deals a diffe
 - Build odds by stage: under construction 100%, consented 90%, awaiting consents 65%, scoping 18%. Only the overall level is anchored to the NESO figure; the split between stages is chosen for the game.
 - Yearly room is 45% of the approvable MW on the map that year (60% in year one). Scotland's cap is 35% of that.
 - Stages are not dealt in their real proportions (about four-fifths of the real queue is scoping).
+- Each year's projects deliberately include two kinds that show why the order matters: projects with an early contracted year that are still at scoping (212 of the 980 scoping projects that can be dealt are contracted for 2030 or earlier), and ready projects with a later year (34 of the 163 under construction or consented are contracted for 2030 or later). Both kinds are real register entries, dealt more often than their share of the queue.
 - Power flowing to the nearest city is an illustration, not real power flow. City positions are indicative. The small drawings are by technology type, not pictures of the projects.
-- The "old rule" picks by contracted year; the "new rule" picks by stage. Both face the same projects and the same outcomes as the player.
+- The "old rule" approves the earliest contracted year first and does not check Gate 2, so in the last two years it can pick projects the player and the new rule cannot. The register has no application date, so contracted year stands in for queue position and ties are broken at random. The "new rule" approves the most advanced stage first. All three face the same projects, the same room and the same build outcomes.
+- With these settings the two rules usually differ: over 5,000 deals the new rule connects more than the old rule in about seven in ten, less in about one in seven, and averages 1.4 GW connected and 0.4 GW left empty against 1.1 GW and 0.8 GW. Run `node check-rules.js` to reproduce.
 
 ## Files
 
 - `index.html`: the whole game (markup, styles, script).
 - `data.js`: the deck (`CARDS`) and a simplified coastline (`LAND`).
 - `reai.js`: REAI Lab logo builder.
+- `check-rules.js`: counts how often the old and new rules differ, using the code in `index.html`.
 - `og.png`: link preview image.
 - `shot-1-choose.png`, `shot-2-year-end.png`, `shot-3-three-maps.png`: the screenshots above.
 

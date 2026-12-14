@@ -151,6 +151,7 @@ svg.art{display:block;width:100%;height:100%;fill:none;stroke:#FFF8EC;stroke-wid
 #trio figcaption{border-top:1px solid var(--hair);padding-top:10px}
 #trio figure.me figcaption{border-top:2px solid var(--lamp);padding-top:9px}
 #trio .t{display:block;font-size:15px;font-weight:700}#trio figure.me .t{color:var(--lamp)}
+#trio .r{display:block;font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:3px}
 #trio .s{display:flex;gap:18px;margin-top:8px}
 #trio .s span{font:500 11px/1.4 var(--f-latin);letter-spacing:.06em;color:var(--muted)}
 #trio .s b{display:block;font:600 24px/1.1 var(--f-latin);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}#trio .s b small{font:400 11px/1 var(--f-latin);color:var(--muted);margin-left:3px}
@@ -158,7 +159,7 @@ svg.art{display:block;width:100%;height:100%;fill:none;stroke:#FFF8EC;stroke-wid
 .endbtn a{color:var(--signal);font-size:14px;margin-left:6px}
 #copyMsg{font-size:12.5px;color:var(--muted);margin:10px 0 0;min-height:1em}
 #shareImg{display:none}
-@media (max-width:860px){#trio{gap:10px;margin-top:20px}#trio .t{font-size:13px}#trio .s{flex-direction:column;gap:6px}#trio .s b{font-size:18px}.endbtn{margin-top:20px}}
+@media (max-width:860px){#trio{gap:10px;margin-top:20px}#trio .t{font-size:13px}#trio .r{font-size:11px}#trio .s{flex-direction:column;gap:6px}#trio .s b{font-size:18px}.endbtn{margin-top:20px}}
 .note{margin-top:40px;border-top:1px solid var(--hair);padding-top:12px;font-size:12px;line-height:1.7;color:rgba(185,196,207,.8)}
 .note a{color:var(--signal)}.note summary{cursor:pointer;color:var(--muted);margin-bottom:8px;font:500 11px/1.4 var(--f-latin);letter-spacing:.12em;text-transform:uppercase}.note p{margin:0 0 6px;max-width:70em}.note b{color:var(--ink);font-weight:500}
 </style>
@@ -167,9 +168,9 @@ svg.art{display:block;width:100%;height:100%;fill:none;stroke:#FFF8EC;stroke-wid
   <h2 id="verdict"></h2>
   <p class="why" id="why"></p>
   <div id="trio">
-    <figure><canvas id="mA"></canvas><figcaption><span class="t" data-t="capA"></span><div class="s" id="sA"></div></figcaption></figure>
-    <figure class="me"><canvas id="mM"></canvas><figcaption><span class="t" data-t="capM"></span><div class="s" id="sM"></div></figcaption></figure>
-    <figure><canvas id="mB"></canvas><figcaption><span class="t" data-t="capB"></span><div class="s" id="sB"></div></figcaption></figure>
+    <figure><canvas id="mA"></canvas><figcaption><span class="t" data-t="capA"></span><span class="r" data-t="howA"></span><div class="s" id="sA"></div></figcaption></figure>
+    <figure class="me"><canvas id="mM"></canvas><figcaption><span class="t" data-t="capM"></span><span class="r" data-t="howM"></span><div class="s" id="sM"></div></figcaption></figure>
+    <figure><canvas id="mB"></canvas><figcaption><span class="t" data-t="capB"></span><span class="r" data-t="howB"></span><div class="s" id="sB"></div></figcaption></figure>
   </div>
   <div class="endbtn"><button class="go" id="again" data-t="again"></button><button class="go line" id="copyImg" data-t="copyImg"></button><a href="https://reailab-works.github.io/uk-grid-map/" target="_blank" rel="noopener" data-t="toMap"></a></div>
   <p id="copyMsg"></p>
@@ -203,16 +204,16 @@ const T={zh:{
   tipSel:'圈越满，越可能建成。',tipDone:(b,f)=>f?`${b} 个立起来了，${f} 块成了空地。`:`${b} 个都立起来了。`,tipNone:'这一年什么都没批。',
   next:'过完这一年',wait:'施工中',nextY:'下一年',toEnd:'看看你的英国',
   tech:['海上风电','陆上风电','光伏','储能','其他'],stage:['在建','已获许可','等许可','前期'],
-  odds:'建成把握',homes:(n)=>`建成后 ≈ ${n}户一年的用电`,power:(n)=>`满功率 ≈ ${n}户同时用电`,
+  odds:'建成把握',due:(y)=>`合同 ${y} 年并网`,homes:(n)=>`建成后 ≈ ${n}户一年的用电`,power:(n)=>`满功率 ≈ ${n}户同时用电`,
   ok:'批它',undo:'撤回',noBud:'位置不够了',noScot:'苏格兰南送满了',locked:'没过 Gate 2，已被清出队伍',site:(c)=>`${c.site} · 该站 ${c.siteGW} GW 在排队`,
-  endK:'同样的项目 · 同样的运气',capA:'旧规矩的英国',capM:'你的英国',capB:'新规矩的英国',sOn:'接上',sOff:'空着',
-  verdict:['两套规矩都比你接得多','你赢了旧规矩，输给新规矩','你和新规矩打了个平手','你比新规矩接得还多'],
+  endK:'同样的项目 · 同样的运气',capA:'旧规矩的英国',capM:'你的英国',capB:'新规矩的英国',howA:'合同年份早的先批',howM:'\u00a0',howB:'进度靠前的先批',sOn:'接上',sOff:'空着',
+  verdict:['两套规矩都比你接得多','你赢了旧规矩，输给新规矩','你和新规矩打了个平手','你比新规矩接得还多','你和旧规矩打平，输给了新规矩'],
   why:'旧规矩是谁先来批谁，新规矩是谁准备好批谁。先来的不一定先准备好，所以英国在 2025 年换了规矩。',
   again:'再来一局',copyImg:'复制分享图',copied:'已复制，可以直接粘贴。',copyFail:'这个浏览器不让复制，请对下面的图片长按或右键保存。',toMap:'去完整的排队地图 →',shareLn:(g,w)=>`我接上了 ${g} GW，空着 ${w} GW`,
   more:'数据与设定',
   note1:`<b>真实数据</b>　地图上的项目（名称、容量、进展阶段、Gate 2 标记、位置）来自 ${a(SRC.tec,'NESO TEC 登记表')} 2026-11-19 版，是其中 50–2000 MW、能定位的项目，各阶段不按真实比例抽。城市位置为示意。`,
   note2:`<b>有出处的规矩</b>　${a(SRC.n70,'排队里最多七成项目可能建不成')}（NESO）；${a(SRC.b6,'苏格兰到英格兰的 B6 断面是主要瓶颈')}；${a(SRC.reform,'2025 年 12 月按“准备好、被需要”重排队伍')}。户数换算：户均 2,700 kWh/年（${a(SRC.ofgem,'Ofgem')}），负荷率海上风电 36.4%、陆上风电 24.1%、光伏 11.1%（${a(SRC.dukes,'DUKES')}，2025 年）。`,
-  note3:'<b>游戏设定</b>　建成把握：在建 100%，已获许可 90%，等许可 65%，前期 18%。每年位置为可批容量的 45%（第一年 60%），苏格兰上限为其 35%。电流向最近的城市只是示意，不代表真实潮流。插画不是项目实景。这不是预测。',
+  note3:'<b>游戏设定</b>　建成把握：在建 100%，已获许可 90%，等许可 65%，前期 18%。每年位置为可批容量的 45%（第一年 60%），苏格兰上限为其 35%。每年的项目里特意多放了两种：合同年份早却还在前期的，和已经准备好、合同年份却靠后的。旧规矩按合同年份批、不看 Gate 2，同年的随机排。电流向最近的城市只是示意，不代表真实潮流。插画不是项目实景。这不是预测。',
   note4:'独立项目，与 NESO 及任何电网公司、开发商无关。',langBtn:'EN'
 },en:{
   kicker:'GB grid queue · a small game',back:'← Queue map',title:'Light up Britain',lead:'594.6 GW of projects are queuing to connect. Room on the grid is limited.',lead2:'Every dot on the map is a real project in the queue. You decide who gets a place.',start:'Start',
@@ -221,16 +222,16 @@ const T={zh:{
   tipSel:'The fuller the ring, the likelier it gets built.',tipDone:(b,f)=>f?`${b} went up, ${f} left an empty plot.`:`All ${b} went up.`,tipNone:'Nothing approved this year.',
   next:'End the year',wait:'Building',nextY:'Next year',toEnd:'See your Britain',
   tech:['Offshore wind','Onshore wind','Solar','Storage','Other'],stage:['Building','Consented','Awaiting consent','Scoping'],
-  odds:'Odds of being built',homes:(n)=>`If built ≈ a year of power for ${n} homes`,power:(n)=>`At full power ≈ ${n} homes at once`,
+  odds:'Odds of being built',due:(y)=>`contracted ${y}`,homes:(n)=>`If built ≈ a year of power for ${n} homes`,power:(n)=>`At full power ≈ ${n} homes at once`,
   ok:'Approve',undo:'Undo',noBud:'Not enough room',noScot:'Scotland’s export is full',locked:'No Gate 2: cleared from the queue',site:(c)=>`${c.site} · ${c.siteGW} GW queuing here`,
-  endK:'Same projects · same luck',capA:'Britain under the old rule',capM:'Your Britain',capB:'Britain under the new rule',sOn:'Connected',sOff:'Empty',
-  verdict:['Both rulebooks connected more than you','You beat the old rule, lost to the new','You tied with the new rule','You connected more than the new rule'],
+  endK:'Same projects · same luck',capA:'Britain under the old rule',capM:'Your Britain',capB:'Britain under the new rule',howA:'Earliest contracted year first',howM:'\u00a0',howB:'Most advanced first',sOn:'Connected',sOff:'Empty',
+  verdict:['Both rulebooks connected more than you','You beat the old rule, lost to the new','You tied with the new rule','You connected more than the new rule','You tied with the old rule, lost to the new'],
   why:'The old rule approves whoever came first; the new rule approves whoever is ready. First in line is not first ready, which is why Britain changed the rule in 2025.',
   again:'Play again',copyImg:'Copy share image',copied:'Copied. Paste it anywhere.',copyFail:'This browser blocks copying; long-press or right-click the image below to save.',toMap:'Open the full queue map →',shareLn:(g,w)=>`I connected ${g} GW and left ${w} GW empty`,
   more:'Data and settings',
   note1:`<b>Real data</b>　Projects on the map (name, capacity, stage, Gate 2 flag, location) come from the ${a(SRC.tec,'NESO TEC register')} of 19 November 2026: the locatable projects of 50–2,000 MW, not drawn in real stage proportions. City positions are indicative.`,
   note2:`<b>Sourced rules</b>　${a(SRC.n70,'Up to 70% of queued projects may never be built')} (NESO); ${a(SRC.b6,'the Scotland–England B6 boundary is the main bottleneck')}; ${a(SRC.reform,'the queue was re-ordered by “ready and needed” in December 2025')}. Homes: 2,700 kWh a year per household (${a(SRC.ofgem,'Ofgem')}); load factors offshore wind 36.4%, onshore wind 24.1%, solar 11.1% (${a(SRC.dukes,'DUKES')}, 2025).`,
-  note3:'<b>Game settings</b>　Build odds: building 100%, consented 90%, awaiting consent 65%, scoping 18%. Yearly room is 45% of approvable MW (60% in year one); Scotland’s cap is 35% of that. Power flowing to the nearest city is illustrative, not real power flow. Illustrations are not photos of the projects. Not a forecast.',
+  note3:'<b>Game settings</b>　Build odds: building 100%, consented 90%, awaiting consent 65%, scoping 18%. Yearly room is 45% of approvable MW (60% in year one); Scotland’s cap is 35% of that. Each year’s projects deliberately include more of two kinds: early contracted years still at scoping, and ready projects with later years. The old rule goes by contracted year, does not check Gate 2, and breaks ties at random. Power flowing to the nearest city is illustrative, not real power flow. Illustrations are not photos of the projects. Not a forecast.',
   note4:'Independent project, not affiliated with NESO or any network company or developer.',langBtn:'中文'
 }};
 let lang='zh';try{lang=localStorage.getItem('gbq-lang')||(/^zh/i.test(navigator.language)?'zh':'en')}catch(e){}
@@ -248,15 +249,17 @@ function nearCity(c){let b=0,bd=1e9;CITY.forEach((y,i)=>{if(y[4]!==c.scot)return
 function deal(seed){
   const r=rng(seed),used={},pool=(f)=>D.map((d,i)=>i).filter(i=>D[i][7]<59.2&&f(D[i]));
   const P={s2:pool(d=>d[5]===2),s3:pool(d=>d[5]===3),g:pool(d=>d[11]===1),ng:pool(d=>d[11]===0&&d[5]>=2),
-    e1:pool(d=>d[5]===1&&!d[12]),e2:pool(d=>d[5]===2&&!d[12]),e3:pool(d=>d[5]===3&&!d[12]&&d[6]<=2),sc:pool(d=>d[12]===1&&d[5]<=2),en:pool(d=>!d[12]&&d[5]<=1)};
+    e1:pool(d=>d[5]===1&&!d[12]),e2:pool(d=>d[5]===2&&!d[12]),e3:pool(d=>d[5]===3&&!d[12]&&d[6]<=2),sc:pool(d=>d[12]===1&&d[5]<=2),en:pool(d=>!d[12]&&d[5]<=1),
+    // 合同年份早却还在前期的，和已经准备好、合同年份却靠后的：登记表里都有，这里多发一些
+    zE:pool(d=>d[5]===3&&!d[12]&&d[6]<=2&&d[4]<=2030),z30:pool(d=>d[5]===3&&d[4]<=2030),z28:pool(d=>d[5]>=2&&!d[11]&&d[4]<=2028),rl:pool(d=>d[5]<=1&&!d[12]&&d[4]>=2030),gl:pool(d=>d[11]===1&&d[4]>=2028)};
   const draw=(key)=>{for(let k=0;k<300;k++){const i=P[key][Math.floor(r()*P[key].length)];if(!used[i]){used[i]=1;const d=D[i];
-    const c={name:d[0],who:d[1],site:d[2],mw:d[3],year:d[4],st:d[5],t:d[6],lat:d[7],lon:d[8],siteGW:d[9],gate:d[11],scot:d[12]};c.built=r()<PBUILD[c.st];c.city=nearCity(c);return c}}};
-  const plan=[['e1','e2','e3'],['sc','sc','en','s2','s3','s3'],['g','g','g','g','ng','ng'],['g','g','g','g','ng','ng']];
+    const c={name:d[0],who:d[1],site:d[2],mw:d[3],year:d[4],st:d[5],t:d[6],lat:d[7],lon:d[8],siteGW:d[9],gate:d[11],scot:d[12]};c.built=r()<PBUILD[c.st];c.q=r();c.city=nearCity(c);return c}}};
+  const plan=[['e1','e2','zE'],['sc','sc','rl','s2','z30','z30'],['g','g','gl','gl','z28','z28'],['g','g','gl','gl','z28','z28']];
   return YEARS.map((y,i)=>{const hand=plan[i].map(draw),R={hand,i,scotRule:i>=1,reform:i>=REFORM,sel:new Set()},tot=hand.reduce((s,c)=>s+(can(R,c)?c.mw:0),0);
     R.budget=Math.ceil(tot*(i===0?0.6:BUDGET_SHARE)/50)*50;R.scot=Math.max(100,Math.round(R.budget*SCOT_SHARE/50)*50);return R});
 }
-function fits(R,ks){let b=0,s=0;for(const k of ks){const c=R.hand[k];if(!can(R,c))return false;b+=c.mw;if(c.scot)s+=c.mw}return b<=R.budget&&(!R.scotRule||s<=R.scot)}
-function botPick(R,cmp){const ks=[];R.hand.map((c,k)=>k).sort((x,y)=>cmp(R.hand[x],R.hand[y])).forEach(k=>{if(fits(R,ks.concat(k)))ks.push(k)});return ks.map(k=>R.hand[k])}
+function fits(R,ks,free){let b=0,s=0;for(const k of ks){const c=R.hand[k];if(!free&&!can(R,c))return false;b+=c.mw;if(c.scot)s+=c.mw}return b<=R.budget&&(!R.scotRule||s<=R.scot)}
+function botPick(R,cmp,free){const ks=[];R.hand.map((c,k)=>k).sort((x,y)=>cmp(R.hand[x],R.hand[y])).forEach(k=>{if(fits(R,ks.concat(k),free))ks.push(k)});return ks.map(k=>R.hand[k])}
 function used(R){let b=0,s=0;R.sel.forEach(k=>{b+=R.hand[k].mw;if(R.hand[k].scot)s+=R.hand[k].mw});return {b,s}}
 const sum=(cs,f)=>cs.reduce((s,c)=>s+(f(c)?c.mw:0),0);
 
@@ -371,7 +374,7 @@ function place(k){ // 桌面上，卡片贴着被点的圆点放
 function showCard(k){
   const R=G.rounds[G.i],c=R.hand[k],el=$('#card'),ok=can(R,c),on=R.sel.has(k),p=Math.round(PBUILD[c.st]*100);G.sel=k;
   let why='';if(ok&&!on&&!fits(R,[...R.sel,k])){const u=used(R);why=u.b+c.mw>R.budget?t('noBud'):t('noScot')}
-  el.innerHTML=`<div class="pic"><svg class="art"><use href="#a${c.t}"/></svg></div><div class="in"><button class="x" aria-label="close">×</button><span class="label">${t('tech')[c.t]}</span><h3></h3><p class="site"></p>
+  el.innerHTML=`<div class="pic"><svg class="art"><use href="#a${c.t}"/></svg></div><div class="in"><button class="x" aria-label="close">×</button><span class="label">${t('tech')[c.t]} · ${t('due',c.year)}</span><h3></h3><p class="site"></p>
     <div class="big">${fmt(c.mw)}<small>MW</small></div><p class="h">${homesTxt(c)}</p>
     <div class="odds"><div class="row"><span>${t('stage')[c.st]} · ${t('odds')}</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>
     <div class="act">${ok?`<button class="go${on?' line':''}" id="okBtn"${why?' disabled':''}>${on?t('undo'):t('ok')}</button><span>${why}</span>`:`<span>${t('locked')}</span>`}</div></div>`;
@@ -400,8 +403,8 @@ let END=null;
 function trio(){const still=(cs)=>({done:cs.map(c=>({c,t0:-1e9})),now:1e9,b6:true,names:false});draw($('#mA'),still(END.A));draw($('#mM'),still(END.mine));draw($('#mB'),still(END.B))}
 function finish(redraw){
   G.phase='end';cancelAnimationFrame(raf);$('#hud').classList.remove('show');hideCard();
-  const mine=G.done.map(d=>d.c),A=G.rounds.map(R=>botPick(R,(x,y)=>x.year-y.year)).flat(),B=G.rounds.map(R=>botPick(R,(x,y)=>x.st-y.st||x.year-y.year)).flat();END={mine,A,B};
-  const st=(cs)=>({on:sum(cs,c=>c.built),off:sum(cs,c=>!c.built)}),sm=st(mine),sa=st(A),sb=st(B),q=v=>+gwf(v),vd=q(sm.on)>q(sb.on)?3:q(sm.on)===q(sb.on)?2:q(sm.on)>=q(sa.on)?1:0;
+  const mine=G.done.map(d=>d.c),A=G.rounds.map(R=>botPick(R,(x,y)=>x.year-y.year||x.q-y.q,true)).flat(),B=G.rounds.map(R=>botPick(R,(x,y)=>x.st-y.st||x.year-y.year||x.q-y.q)).flat();END={mine,A,B};
+  const st=(cs)=>({on:sum(cs,c=>c.built),off:sum(cs,c=>!c.built)}),sm=st(mine),sa=st(A),sb=st(B),q=v=>+gwf(v),vd=q(sm.on)>q(sb.on)?3:q(sm.on)===q(sb.on)?2:q(sm.on)>q(sa.on)?1:q(sm.on)===q(sa.on)?4:0;
   $('#stage').style.display='none';$('#end').style.display='block';$('#verdict').textContent=t('verdict')[vd];$('#why').innerHTML=t('why');$('#copyMsg').textContent='';
   [['#sA',sa],['#sM',sm],['#sB',sb]].forEach(x=>{$(x[0]).innerHTML=`<span>${t('sOn')}<b>${gwf(x[1].on)}<small>GW</small></b></span><span>${t('sOff')}<b>${gwf(x[1].off)}<small>GW</small></b></span>`});
   requestAnimationFrame(trio);
