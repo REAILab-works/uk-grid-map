@@ -8,6 +8,14 @@ An interactive map of the NESO Transmission Entry Capacity (TEC) register: every
 
 英国输电网并网排队地图：594.6 GW 在排队，目前已并网只有 81.8 GW。网页支持中文（右上角切换），点左上角的"30 秒看懂"有 6 步导览。
 
+## Light up Britain (a two-minute game)
+
+**Play: https://reailab-works.github.io/uk-grid-map/light-up/**
+
+The same queue, turned into a small map game. Every dot is a real project from the register. Each year you decide who gets a place on the grid; at year end the projects that get built rise on the map and light up the nearest city, and the ones that stall leave an empty plot. After four years you see three maps side by side: Britain under the old first-come rule, your Britain, and Britain under the new first-ready rule. See [light-up/README.md](light-up/README.md) for what is data and what is a game setting.
+
+《点亮英国》：把同一份排队数据做成两分钟的地图小游戏。每个圆点是登记表里的真实项目，你决定把电网的位置给谁。
+
 ## What you can do
 
 - Press the 30-second tour: six steps that fly to the numbers worth knowing (queue vs connected, what is under construction, batteries, one developer's 18 GW, the longest queue, offshore wind).
