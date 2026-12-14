@@ -16,7 +16,7 @@ An interactive map of the NESO Transmission Entry Capacity (TEC) register: every
 
 **Play: https://reailab-works.github.io/uk-grid-map/light-up/**
 
-[![Light up Britain at the end of a game year: built wind, solar and battery projects are drawn on a map of Great Britain with lines to the cities they light up, next to counters for GW connected and GW left empty](light-up/shot-2-year-end.png)](https://reailab-works.github.io/uk-grid-map/light-up/)
+[![Light up Britain at the end of a game year: built projects are drawn on a map of Great Britain with lines to the cities they light up, a crossed square marks one that stalled, and counters show GW connected and GW left empty](light-up/shot-2-year-end.png)](https://reailab-works.github.io/uk-grid-map/light-up/)
 
 *The game at the end of a year: projects that were built stand on the map and light up the nearest city. 游戏里一年结束时的画面：建成的项目立在地图上，点亮最近的城市。*
 
