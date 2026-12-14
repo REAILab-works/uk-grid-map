@@ -6,11 +6,19 @@ An interactive map of the NESO Transmission Entry Capacity (TEC) register: every
 
 **Live site: https://reailab-works.github.io/uk-grid-map/**
 
+[![Preview of the map: 594.6 GW waiting to connect and 81.8 GW connected, beside a map of Great Britain where each circle is a substation sized by the capacity queuing there and coloured by technology](og.png)](https://reailab-works.github.io/uk-grid-map/)
+
+*Each circle is a substation; its size is the capacity queuing there and its colour the main technology. 每个圆是一座变电站，大小是在那里排队的容量，颜色是主要技术类型。*
+
 英国输电网并网排队地图：594.6 GW 在排队，目前已并网只有 81.8 GW。网页支持中文（右上角切换），点左上角的"30 秒看懂"有 6 步导览。
 
 ## Light up Britain (a two-minute game)
 
 **Play: https://reailab-works.github.io/uk-grid-map/light-up/**
+
+[![Light up Britain at the end of a game year: built wind, solar and battery projects are drawn on a map of Great Britain with lines to the cities they light up, next to counters for GW connected and GW left empty](light-up/shot-2-year-end.png)](https://reailab-works.github.io/uk-grid-map/light-up/)
+
+*The game at the end of a year: projects that were built stand on the map and light up the nearest city. 游戏里一年结束时的画面：建成的项目立在地图上，点亮最近的城市。*
 
 The same queue, turned into a small map game. Every dot is a real project from the register. Each year you decide who gets a place on the grid; at year end the projects that get built rise on the map and light up the nearest city, and the ones that stall leave an empty plot. After four years you see three maps side by side: Britain under the old first-come rule, your Britain, and Britain under the new first-ready rule. See [light-up/README.md](light-up/README.md) for what is data and what is a game setting.
 
