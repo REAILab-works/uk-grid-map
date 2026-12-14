@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点亮英国 · 电网排队小游戏</title>
+<meta name="description" content="594.6 GW of projects are queuing to connect to Great Britain's grid. A two-minute map game: decide who gets a place, watch what gets built and which cities light up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://reailab-works.github.io/uk-grid-map/light-up/">
+<meta property="og:title" content="Light up Britain · a two-minute grid queue game">
+<meta property="og:description" content="Every dot is a real project in the NESO connection queue. You decide who gets a place on the grid.">
+<meta property="og:image" content="https://reailab-works.github.io/uk-grid-map/light-up/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E3550">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E3550'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F3DC97'/%3E%3Ccircle cx='16' cy='16' r='11.500' fill='none' stroke='%23FFF8EC' stroke-opacity='.35' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@900&display=swap" media="print" onload="this.media='all'">
+<style>
+/* REAI Lab 品牌视觉规范 v1.1 · 墨底主题 */
+:root{--bg:#1E3550;--raised:#263F5E;--deep:#18293F;--ink:#FFF8EC;--muted:#B9C4CF;--hair:rgba(255,248,236,.18);--lamp:#F3DC97;--node:#A9DCE6;--signal:#8FD3E0;--spark:#E2622A;--on-lamp:#1E3550;
+--f-latin:"Inter Display",Inter,"Noto Sans SC",system-ui,sans-serif;--f-sans:"Noto Sans SC","Source Han Sans SC","PingFang SC",system-ui,sans-serif;--f-serif:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;--ease-out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--f-sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.label{font:500 11px/1.4 var(--f-latin);letter-spacing:.16em;text-transform:uppercase;color:var(--signal)}
+.num{font-family:var(--f-latin);font-variant-numeric:tabular-nums}
+svg.art{display:block;width:100%;height:100%;fill:none;stroke:#FFF8EC;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="a0" viewBox="0 0 160 100"><circle cx="126" cy="24" r="12" fill="#F3DC97" stroke="none"/><path d="M0 76c10-5 20-5 30 0s20 5 30 0 20-5 30 0 20 5 30 0 20-5 30 0 10 3 10 3" stroke="#A9DCE6"/><path d="M52 80V36M52 36V14M52 36L33 47M52 36l19 11"/><circle cx="52" cy="36" r="3.5" fill="#F3DC97"/><path d="M104 80V50M104 50V35M104 50L91 57.5M104 50l13 7.5"/><circle cx="104" cy="50" r="3" fill="#F3DC97"/></symbol>
+  <symbol id="a1" viewBox="0 0 160 100"><circle cx="128" cy="22" r="11" fill="#A9DCE6" stroke="none"/><path d="M0 84Q36 58 78 76T160 66" stroke="#F3DC97"/><path d="M46 70V32M46 32V11M46 32L28 42.5M46 32l18 10.5"/><circle cx="46" cy="32" r="3.5" fill="#F3DC97"/><path d="M110 72V44M110 44V29M110 44L97 51.5M110 44l13 7.5"/><circle cx="110" cy="44" r="3" fill="#F3DC97"/></symbol>
+  <symbol id="a2" viewBox="0 0 160 100"><circle cx="128" cy="24" r="12" fill="#F3DC97" stroke="none"/><path d="M6 86h148" stroke="#B9C4CF"/><path d="M14 82L30 50H74L58 82Z" fill="#A9DCE6" stroke="#1E3550"/><path d="M22 66H66M44 50L28 82M59 50L43 82" stroke="#1E3550"/><path d="M82 82L98 50H142L126 82Z" fill="#A9DCE6" stroke="#1E3550"/><path d="M90 66H134M112 50L96 82M127 50L111 82" stroke="#1E3550"/></symbol>
+  <symbol id="a3" viewBox="0 0 160 100"><path d="M6 86h148" stroke="#B9C4CF"/><g fill="#A9DCE6" stroke="#1E3550"><rect x="14" y="44" width="38" height="42" rx="2"/><rect x="61" y="44" width="38" height="42" rx="2"/><rect x="108" y="44" width="38" height="42" rx="2"/></g><g fill="#F3DC97" stroke="#1E3550" stroke-width="1.6"><path d="M35 52l-8 14h7l-3 12 10-16h-7z"/><path d="M82 52l-8 14h7l-3 12 10-16h-7z"/><path d="M129 52l-8 14h7l-3 12 10-16h-7z"/></g></symbol>
+  <symbol id="a4" viewBox="0 0 160 100"><path d="M6 86h148" stroke="#B9C4CF"/><path d="M106 86L112 38H134L140 86Z" fill="#A9DCE6" stroke="#1E3550"/><rect x="22" y="52" width="72" height="34" fill="#F3DC97" stroke="#1E3550"/><path d="M22 52L40 40V52L58 40V52L76 40V52" /><path d="M34 63h9v9h-9zM53 63h9v9h-9zM72 63h9v9h-9z" fill="#1E3550" stroke="none"/></symbol>
+</svg>
+
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:16px 20px 44px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand svg{height:28px;display:block}
+.brand .r{display:flex;align-items:center;gap:14px}
+#lang{background:none;border:1px solid var(--hair);border-radius:999px;padding:3px 12px;font:500 11px/1.5 var(--f-latin);letter-spacing:.08em;color:var(--muted)}
+#lang:hover{border-color:var(--ink);color:var(--ink)}
+.back{text-decoration:none}.back:hover{color:var(--ink)}
+.go{background:var(--lamp);color:var(--on-lamp);border:0;border-radius:999px;padding:12px 30px;font-weight:700;font-size:15px;letter-spacing:.04em;transition:opacity .12s}
+.go:disabled{opacity:.4;cursor:default}
+.go.line{background:none;color:var(--ink);border:1px solid var(--hair)}.go.line:hover{border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;margin-top:8px;align-items:center}
+#map{display:block;width:100%;height:calc(100vh - 96px);min-height:520px;max-height:900px;touch-action:manipulation;cursor:pointer}
+.side{align-self:center}
+@media (max-width:860px){
+  .wrap{padding:12px 16px 40px}
+  .stage{grid-template-columns:1fr;gap:6px;margin-top:4px}
+  #map{height:56vh;min-height:0}
+}
+</style>
+<div class="wrap">
+<div class="brand"><div id="lock"></div><div class="r"><a class="label back" href="https://reailab-works.github.io/uk-grid-map/" data-t="back"></a><button id="lang"></button></div></div>
+
+<div class="stage" id="stage">
+  <canvas id="map" role="img"></canvas>
+  <div class="side">
+
+<style>
+#intro h1{margin:10px 0 18px;font-family:var(--f-serif);font-weight:900;font-size:clamp(40px,6vw,56px);line-height:1.1;color:var(--lamp);letter-spacing:.02em}
+#intro p{margin:0 0 6px;font-size:16px;line-height:1.7}
+#intro p.d{color:var(--muted);margin-bottom:28px}
+@media (max-width:860px){#intro h1{font-size:36px;margin:2px 0 10px}#intro p.d{margin-bottom:16px}}
+</style>
+    <section id="intro">
+      <span class="label">2027 — 2030</span>
+      <h1 data-t="title"></h1>
+      <p data-t="lead"></p>
+      <p class="d" data-t="lead2"></p>
+      <button class="go" id="start" data-t="start"></button>
+    </section>
+
+<style>
+#hud{display:none}#hud.show{display:block}
+.yr{display:flex;align-items:flex-end;justify-content:space-between}
+.yr b{font:600 64px/.9 var(--f-latin);letter-spacing:-.03em}
+.dots{display:flex;gap:7px;padding-bottom:6px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted)}.dots i.f{background:var(--lamp);border-color:var(--lamp)}.dots i.c{border-color:var(--ink)}
+.meter{margin-top:20px}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.meter .row span:last-child{font:500 12px/1 var(--f-latin);color:var(--muted);font-variant-numeric:tabular-nums}.meter .row b{color:var(--ink);font-weight:600;font-size:14px}
+.meter .bar{height:3px;background:var(--hair);position:relative}
+.meter .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink);transition:width .32s var(--ease-out)}
+.meter.b6 .bar i{background:var(--signal)}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;padding-top:16px;border-top:1px solid var(--hair)}
+.tot b{display:block;font:600 34px/1 var(--f-latin);letter-spacing:-.03em;color:var(--lamp);margin-top:6px;font-variant-numeric:tabular-nums}.tot div+div b{color:var(--ink)}
+.tot b small{font:400 12px/1 var(--f-latin);margin-left:4px;color:var(--muted);letter-spacing:0}
+.tot .label{color:var(--muted)}
+#tip{margin:24px 0 0;padding-left:12px;border-left:2px solid var(--lamp);font-size:14.5px;line-height:1.6;min-height:1.6em}
+#tip:empty{border-color:transparent}#tip b{font-weight:700;color:var(--lamp);margin-right:6px}
+#next{margin-top:22px;width:100%}
+@media (max-width:860px){
+  .yr b{font-size:40px}.meter{margin-top:12px}#tip{margin-top:12px}#next{margin-top:12px}.tot{margin-top:16px;padding-top:12px}.tot b{font-size:26px}
+}
+</style>
+    <section id="hud">
+      <div class="yr"><b id="yr"></b><div class="dots" id="dots"></div></div>
+      <div class="meter"><div class="row"><span class="label" data-t="mRoom"></span><span id="budT"></span></div><div class="bar" id="bud"><i></i></div></div>
+      <div class="meter b6" id="b6Box"><div class="row"><span class="label" data-t="mB6"></span><span id="b6T"></span></div><div class="bar" id="b6"><i></i></div></div>
+      <p id="tip"></p>
+      <button class="go" id="next"></button>
+      <div class="tot"><div><span class="label" data-t="tOn"></span><b><span id="gwOn">0.0</span><small>GW</small></b></div><div><span class="label" data-t="tOff"></span><b><span id="gwOff">0.0</span><small>GW</small></b></div></div>
+    </section>
+  </div>
+</div>
+
+<style>
+/* 项目卡：停在地图上的一张小卡片，像地图的图注 */
+#card{display:none;position:fixed;z-index:20;width:300px;background:var(--deep);border:1px solid var(--hair);border-radius:3px;overflow:hidden}
+#card.open{display:block}
+#card .pic{height:104px;border-bottom:1px solid var(--hair);padding:8px 40px 0}
+#card .in{padding:14px 16px 16px}
+#card h3{margin:4px 0 0;font-size:16px;line-height:1.35;font-weight:700}
+#card .site{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+#card .big{margin:12px 0 0;font:600 34px/1 var(--f-latin);letter-spacing:-.03em}#card .big small{font:400 12px/1 var(--f-latin);color:var(--muted);margin-left:4px;letter-spacing:0}
+#card .h{margin:6px 0 0;font-size:13.5px;color:var(--lamp)}
+.odds{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
+.odds .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px}.odds .row b{font:600 15px/1 var(--f-latin)}
+.odds .bar{height:3px;background:var(--hair);margin-top:7px;position:relative}.odds .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--lamp)}
+#card .act{margin-top:16px;display:flex;gap:12px;align-items:center}
+#card .act .go{padding:9px 26px}
+#card .act span{font-size:12.5px;color:var(--muted)}
+#card .x{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:0;background:none;color:var(--muted);font:400 18px/1 var(--f-latin)}
+#card .x:hover{color:var(--ink)}
+@media (max-width:860px){
+  #card{left:0!important;right:0;top:auto!important;bottom:0;width:auto;border-width:1px 0 0;border-radius:0;display:none;grid-template-columns:104px 1fr}
+  #card.open{display:grid}#card .pic{height:auto;border:0;border-right:1px solid var(--hair);padding:0 10px;display:flex;align-items:center}#card .pic svg{height:auto;aspect-ratio:160/100}
+  #card .in{padding:12px 14px 14px}#card .big{font-size:26px;margin-top:8px}.odds{margin-top:10px;padding-top:8px}#card .act{margin-top:12px}
+}
+</style>
+<section id="card"></section>
+
+<style>
+#end{display:none;margin-top:26px}
+#end h2{margin:10px 0 10px;font-family:var(--f-serif);font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.2;color:var(--lamp);letter-spacing:.02em}
+#end p.why{margin:0;max-width:38em;font-size:15px;line-height:1.75;color:var(--muted)}
+#trio{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+#trio figure{margin:0}
+#trio canvas{display:block;width:100%;aspect-ratio:62/92}
+#trio figcaption{border-top:1px solid var(--hair);padding-top:10px}
+#trio figure.me figcaption{border-top:2px solid var(--lamp);padding-top:9px}
+#trio .t{display:block;font-size:15px;font-weight:700}#trio figure.me .t{color:var(--lamp)}
+#trio .s{display:flex;gap:18px;margin-top:8px}
+#trio .s span{font:500 11px/1.4 var(--f-latin);letter-spacing:.06em;color:var(--muted)}
+#trio .s b{display:block;font:600 24px/1.1 var(--f-latin);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}#trio .s b small{font:400 11px/1 var(--f-latin);color:var(--muted);margin-left:3px}
+.endbtn{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.endbtn a{color:var(--signal);font-size:14px;margin-left:6px}
+#copyMsg{font-size:12.5px;color:var(--muted);margin:10px 0 0;min-height:1em}
+#shareImg{display:none}
+@media (max-width:860px){#trio{gap:10px;margin-top:20px}#trio .t{font-size:13px}#trio .s{flex-direction:column;gap:6px}#trio .s b{font-size:18px}.endbtn{margin-top:20px}}
+.note{margin-top:40px;border-top:1px solid var(--hair);padding-top:12px;font-size:12px;line-height:1.7;color:rgba(185,196,207,.8)}
+.note a{color:var(--signal)}.note summary{cursor:pointer;color:var(--muted);margin-bottom:8px;font:500 11px/1.4 var(--f-latin);letter-spacing:.12em;text-transform:uppercase}.note p{margin:0 0 6px;max-width:70em}.note b{color:var(--ink);font-weight:500}
+</style>
+<section id="end">
+  <span class="label" data-t="endK"></span>
+  <h2 id="verdict"></h2>
+  <p class="why" id="why"></p>
+  <div id="trio">
+    <figure><canvas id="mA"></canvas><figcaption><span class="t" data-t="capA"></span><div class="s" id="sA"></div></figcaption></figure>
+    <figure class="me"><canvas id="mM"></canvas><figcaption><span class="t" data-t="capM"></span><div class="s" id="sM"></div></figcaption></figure>
+    <figure><canvas id="mB"></canvas><figcaption><span class="t" data-t="capB"></span><div class="s" id="sB"></div></figcaption></figure>
+  </div>
+  <div class="endbtn"><button class="go" id="again" data-t="again"></button><button class="go line" id="copyImg" data-t="copyImg"></button><a href="https://reailab-works.github.io/uk-grid-map/" target="_blank" rel="noopener" data-t="toMap"></a></div>
+  <p id="copyMsg"></p>
+  <img id="shareImg" alt="">
+</section>
+
+<section class="note">
+  <details><summary data-t="more"></summary><p data-t="note1"></p><p data-t="note2"></p><p data-t="note3"></p></details>
+  <p>Supported by National Energy SO Open Data · © OpenStreetMap contributors (ODbL) · Natural Earth · <span data-t="note4"></span></p>
+</section>
+</div>
+
+<script src="reai.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+'use strict';
+const D=window.CARDS,LAND=window.LAND,$=(s)=>document.querySelector(s);
+/* 游戏设定。建成把握整体对齐 NESO“排队里最多七成建不成”。 */
+const PBUILD=[1,0.9,0.65,0.18],YEARS=[2027,2028,2029,2030],REFORM=2,SCOT_SHARE=0.35,BUDGET_SHARE=0.45;
+/* 直观换算：户均 2,700 kWh/年（Ofgem）；负荷率 DUKES 2025：海风 36.4%、陆风 24.1%、光伏 11.1% */
+const LF=[0.364,0.241,0.111],HOME=2.7;
+/* 城市：[中文, 英文, 纬度, 经度, 是否苏格兰, 是否一开始就标名字] */
+const CITY=[['伦敦','London',51.507,-0.128,0,1],['伯明翰','Birmingham',52.486,-1.89,0,0],['曼彻斯特','Manchester',53.481,-2.243,0,1],['利兹','Leeds',53.801,-1.549,0,0],['利物浦','Liverpool',53.408,-2.992,0,0],['纽卡斯尔','Newcastle',54.978,-1.618,0,0],['布里斯托','Bristol',51.455,-2.588,0,0],['加的夫','Cardiff',51.482,-3.179,0,0],['诺里奇','Norwich',52.63,1.297,0,0],['南安普敦','Southampton',50.909,-1.404,0,0],['普利茅斯','Plymouth',50.376,-4.143,0,0],['格拉斯哥','Glasgow',55.864,-4.252,1,0],['爱丁堡','Edinburgh',55.953,-3.189,1,1],['阿伯丁','Aberdeen',57.15,-2.094,1,0],['因弗内斯','Inverness',57.478,-4.224,1,0]];
+const SRC={n70:'https://www.neso.energy/document/346816/download',b6:'https://ukerc.ac.uk/news/transmission-network-unavailability-the-quiet-driving-force-behind-rising-curtailment-costs-in-great-britain/',reform:'https://www.neso.energy/industry-information/connections-reform/connections-reform-results',tec:'https://www.neso.energy/data-portal/transmission-entry-capacity-tec-register',ofgem:'https://www.ofgem.gov.uk/average-gas-and-electricity-usage',dukes:'https://www.gov.uk/government/statistics/renewable-sources-of-energy-chapter-6-digest-of-united-kingdom-energy-statistics-dukes'};
+const a=(u,s)=>`<a href="${u}" target="_blank" rel="noopener">${s}</a>`;
+const T={zh:{
+  kicker:'英国电网排队 · 小游戏',back:'← 排队地图',title:'点亮英国',lead:'594.6 GW 的项目在排队等着接进电网，位置有限。',lead2:'地图上每个圆点都是一个真的在排队的项目。你决定位置给谁。',start:'开始',
+  mRoom:'今年的位置',mB6:'苏格兰南送',left:(l,b)=>`剩 <b>${l}</b> / ${b} MW`,tOn:'已接上',tOff:'空着的位置',
+  tip:['点地图上的圆点，看看它是谁。','<b>新规矩</b>苏格兰的电要挤过那条虚线南送，有上限。','<b>新规矩</b>排队改革：没过 Gate 2 的被清出队伍。','最后一年。'],
+  tipSel:'圈越满，越可能建成。',tipDone:(b,f)=>f?`${b} 个立起来了，${f} 块成了空地。`:`${b} 个都立起来了。`,tipNone:'这一年什么都没批。',
+  next:'过完这一年',wait:'施工中',nextY:'下一年',toEnd:'看看你的英国',
+  tech:['海上风电','陆上风电','光伏','储能','其他'],stage:['在建','已获许可','等许可','前期'],
+  odds:'建成把握',homes:(n)=>`建成后 ≈ ${n}户一年的用电`,power:(n)=>`满功率 ≈ ${n}户同时用电`,
+  ok:'批它',undo:'撤回',noBud:'位置不够了',noScot:'苏格兰南送满了',locked:'没过 Gate 2，已被清出队伍',site:(c)=>`${c.site} · 该站 ${c.siteGW} GW 在排队`,
+  endK:'同样的项目 · 同样的运气',capA:'旧规矩的英国',capM:'你的英国',capB:'新规矩的英国',sOn:'接上',sOff:'空着',
+  verdict:['两套规矩都比你接得多','你赢了旧规矩，输给新规矩','你和新规矩打了个平手','你比新规矩接得还多'],
+  why:'旧规矩是谁先来批谁，新规矩是谁准备好批谁。先来的不一定先准备好，所以英国在 2025 年换了规矩。',
+  again:'再来一局',copyImg:'复制分享图',copied:'已复制，可以直接粘贴。',copyFail:'这个浏览器不让复制，请对下面的图片长按或右键保存。',toMap:'去完整的排队地图 →',shareLn:(g,w)=>`我接上了 ${g} GW，空着 ${w} GW`,
+  more:'数据与设定',
+  note1:`<b>真实数据</b>　地图上的项目（名称、容量、进展阶段、Gate 2 标记、位置）来自 ${a(SRC.tec,'NESO TEC 登记表')} 2026-11-19 版，是其中 50–2000 MW、能定位的项目，各阶段不按真实比例抽。城市位置为示意。`,
+  note2:`<b>有出处的规矩</b>　${a(SRC.n70,'排队里最多七成项目可能建不成')}（NESO）；${a(SRC.b6,'苏格兰到英格兰的 B6 断面是主要瓶颈')}；${a(SRC.reform,'2025 年 12 月按“准备好、被需要”重排队伍')}。户数换算：户均 2,700 kWh/年（${a(SRC.ofgem,'Ofgem')}），负荷率海上风电 36.4%、陆上风电 24.1%、光伏 11.1%（${a(SRC.dukes,'DUKES')}，2025 年）。`,
+  note3:'<b>游戏设定</b>　建成把握：在建 100%，已获许可 90%，等许可 65%，前期 18%。每年位置为可批容量的 45%（第一年 60%），苏格兰上限为其 35%。电流向最近的城市只是示意，不代表真实潮流。插画不是项目实景。这不是预测。',
+  note4:'独立项目，与 NESO 及任何电网公司、开发商无关。',langBtn:'EN'
+},en:{
+  kicker:'GB grid queue · a small game',back:'← Queue map',title:'Light up Britain',lead:'594.6 GW of projects are queuing to connect. Room on the grid is limited.',lead2:'Every dot on the map is a real project in the queue. You decide who gets a place.',start:'Start',
+  mRoom:'Room this year',mB6:'Scotland export',left:(l,b)=>`<b>${l}</b> of ${b} MW left`,tOn:'Connected',tOff:'Left empty',
+  tip:['Tap a dot on the map to see what it is.','<b>New rule</b>Scottish power must squeeze south through the dashed line. It has a cap.','<b>New rule</b>Queue reform: projects without Gate 2 are cleared out.','Final year.'],
+  tipSel:'The fuller the ring, the likelier it gets built.',tipDone:(b,f)=>f?`${b} went up, ${f} left an empty plot.`:`All ${b} went up.`,tipNone:'Nothing approved this year.',
+  next:'End the year',wait:'Building',nextY:'Next year',toEnd:'See your Britain',
+  tech:['Offshore wind','Onshore wind','Solar','Storage','Other'],stage:['Building','Consented','Awaiting consent','Scoping'],
+  odds:'Odds of being built',homes:(n)=>`If built ≈ a year of power for ${n} homes`,power:(n)=>`At full power ≈ ${n} homes at once`,
+  ok:'Approve',undo:'Undo',noBud:'Not enough room',noScot:'Scotland’s export is full',locked:'No Gate 2: cleared from the queue',site:(c)=>`${c.site} · ${c.siteGW} GW queuing here`,
+  endK:'Same projects · same luck',capA:'Britain under the old rule',capM:'Your Britain',capB:'Britain under the new rule',sOn:'Connected',sOff:'Empty',
+  verdict:['Both rulebooks connected more than you','You beat the old rule, lost to the new','You tied with the new rule','You connected more than the new rule'],
+  why:'The old rule approves whoever came first; the new rule approves whoever is ready. First in line is not first ready, which is why Britain changed the rule in 2025.',
+  again:'Play again',copyImg:'Copy share image',copied:'Copied. Paste it anywhere.',copyFail:'This browser blocks copying; long-press or right-click the image below to save.',toMap:'Open the full queue map →',shareLn:(g,w)=>`I connected ${g} GW and left ${w} GW empty`,
+  more:'Data and settings',
+  note1:`<b>Real data</b>　Projects on the map (name, capacity, stage, Gate 2 flag, location) come from the ${a(SRC.tec,'NESO TEC register')} of 19 November 2026: the locatable projects of 50–2,000 MW, not drawn in real stage proportions. City positions are indicative.`,
+  note2:`<b>Sourced rules</b>　${a(SRC.n70,'Up to 70% of queued projects may never be built')} (NESO); ${a(SRC.b6,'the Scotland–England B6 boundary is the main bottleneck')}; ${a(SRC.reform,'the queue was re-ordered by “ready and needed” in December 2025')}. Homes: 2,700 kWh a year per household (${a(SRC.ofgem,'Ofgem')}); load factors offshore wind 36.4%, onshore wind 24.1%, solar 11.1% (${a(SRC.dukes,'DUKES')}, 2025).`,
+  note3:'<b>Game settings</b>　Build odds: building 100%, consented 90%, awaiting consent 65%, scoping 18%. Yearly room is 45% of approvable MW (60% in year one); Scotland’s cap is 35% of that. Power flowing to the nearest city is illustrative, not real power flow. Illustrations are not photos of the projects. Not a forecast.',
+  note4:'Independent project, not affiliated with NESO or any network company or developer.',langBtn:'中文'
+}};
+let lang='zh';try{lang=localStorage.getItem('gbq-lang')||(/^zh/i.test(navigator.language)?'zh':'en')}catch(e){}
+const t=(k,...x)=>{const v=T[lang][k];return typeof v==='function'?v(...x):v};
+const fmt=(n)=>n.toLocaleString('en-GB'),gwf=(mw)=>(mw/1000).toFixed(1);
+function rng(s){return function(){s|=0;s=(s+0x6d2b79f5)|0;let q=Math.imul(s^(s>>>15),1|s);q=(q+Math.imul(q^(q>>>7),61|q))^q;return((q^(q>>>14))>>>0)/4294967296}}
+const calm=()=>window.matchMedia('(prefers-reduced-motion:reduce)').matches,phone=()=>window.innerWidth<=860;
+let G=null,pins=[];
+
+/* ── 发牌与规则 ── */
+const can=(R,c)=>!(R.reform&&!c.gate);
+function homesTxt(c){let n=c.t<=2?c.mw*LF[c.t]*8760/HOME:c.mw/(HOME/8760);const k=Math.pow(10,Math.max(0,Math.floor(Math.log10(n))-1));n=Math.round(n/k)*k;
+  const s=lang==='zh'?(n>=10000?(n/10000)+' 万':fmt(n)+' '):fmt(n);return t(c.t<=2?'homes':'power',s)}
+function nearCity(c){let b=0,bd=1e9;CITY.forEach((y,i)=>{if(y[4]!==c.scot)return;const d=Math.hypot((y[3]-c.lon)*0.57,y[2]-c.lat);if(d<bd){bd=d;b=i}});return b}
+function deal(seed){
+  const r=rng(seed),used={},pool=(f)=>D.map((d,i)=>i).filter(i=>D[i][7]<59.2&&f(D[i]));
+  const P={s2:pool(d=>d[5]===2),s3:pool(d=>d[5]===3),g:pool(d=>d[11]===1),ng:pool(d=>d[11]===0&&d[5]>=2),
+    e1:pool(d=>d[5]===1&&!d[12]),e2:pool(d=>d[5]===2&&!d[12]),e3:pool(d=>d[5]===3&&!d[12]&&d[6]<=2),sc:pool(d=>d[12]===1&&d[5]<=2),en:pool(d=>!d[12]&&d[5]<=1)};
+  const draw=(key)=>{for(let k=0;k<300;k++){const i=P[key][Math.floor(r()*P[key].length)];if(!used[i]){used[i]=1;const d=D[i];
+    const c={name:d[0],who:d[1],site:d[2],mw:d[3],year:d[4],st:d[5],t:d[6],lat:d[7],lon:d[8],siteGW:d[9],gate:d[11],scot:d[12]};c.built=r()<PBUILD[c.st];c.city=nearCity(c);return c}}};
+  const plan=[['e1','e2','e3'],['sc','sc','en','s2','s3','s3'],['g','g','g','g','ng','ng'],['g','g','g','g','ng','ng']];
+  return YEARS.map((y,i)=>{const hand=plan[i].map(draw),R={hand,i,scotRule:i>=1,reform:i>=REFORM,sel:new Set()},tot=hand.reduce((s,c)=>s+(can(R,c)?c.mw:0),0);
+    R.budget=Math.ceil(tot*(i===0?0.6:BUDGET_SHARE)/50)*50;R.scot=Math.max(100,Math.round(R.budget*SCOT_SHARE/50)*50);return R});
+}
+function fits(R,ks){let b=0,s=0;for(const k of ks){const c=R.hand[k];if(!can(R,c))return false;b+=c.mw;if(c.scot)s+=c.mw}return b<=R.budget&&(!R.scotRule||s<=R.scot)}
+function botPick(R,cmp){const ks=[];R.hand.map((c,k)=>k).sort((x,y)=>cmp(R.hand[x],R.hand[y])).forEach(k=>{if(fits(R,ks.concat(k)))ks.push(k)});return ks.map(k=>R.hand[k])}
+function used(R){let b=0,s=0;R.sel.forEach(k=>{b+=R.hand[k].mw;if(R.hand[k].scot)s+=R.hand[k].mw});return {b,s}}
+const sum=(cs,f)=>cs.reduce((s,c)=>s+(f(c)?c.mw:0),0);
+
+/* ── 地图：整个游戏的舞台 ── */
+const LON0=-7.9,LON1=2.2,LAT0=49.85,LAT1=59.35,KX=Math.cos(55*Math.PI/180);
+const ease=(x)=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const C={ink:'#FFF8EC',lamp:'#F3DC97',node:'#A9DCE6',bg:'#1E3550',land:'#27425F',spark:'#E2622A',signal:'#8FD3E0'};
+function glyph(g,t,x,y,s,p,col){ // 小设施：统一 1.4px 描边，p 是从地面长出来的进度
+  if(p<=0)return;const st=col||C.ink;g.save();g.translate(x,y);g.scale(1,p);g.lineCap='round';g.lineJoin='round';g.strokeStyle=st;g.lineWidth=1.4;
+  if(t<=1){const h=s*1.9,b=s*.95;g.beginPath();g.moveTo(0,0);g.lineTo(0,-h);for(let i=0;i<3;i++){const an=-Math.PI/2+i*2.0944;g.moveTo(0,-h);g.lineTo(Math.cos(an)*b,-h+Math.sin(an)*b)}g.stroke();
+    if(t===0){g.beginPath();g.moveTo(-s*.9,0);g.quadraticCurveTo(-s*.45,-s*.3,0,0);g.quadraticCurveTo(s*.45,s*.3,s*.9,0);g.strokeStyle=col||C.node;g.stroke()}}
+  else if(t===2){g.fillStyle=col?'transparent':C.node;g.beginPath();g.moveTo(-s,0);g.lineTo(-s*.45,-s*.95);g.lineTo(s,-s*.95);g.lineTo(s*.45,0);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(-s*.1,-s*.95);g.lineTo(-s*.65,0);g.stroke()}
+  else if(t===3){g.fillStyle=col?'transparent':C.node;g.beginPath();g.rect(-s*.8,-s*1.05,s*1.6,s*1.05);g.fill();g.stroke();g.beginPath();g.moveTo(-s*.25,-s*1.05);g.lineTo(-s*.25,-s*1.3);g.lineTo(s*.25,-s*1.3);g.lineTo(s*.25,-s*1.05);g.stroke()}
+  else{g.fillStyle=col?'transparent':C.lamp;g.beginPath();g.rect(-s*.9,-s*.8,s*1.2,s*.8);g.fill();g.stroke();g.beginPath();g.rect(s*.45,-s*1.5,s*.4,s*1.5);g.fillStyle=col?'transparent':C.node;g.fill();g.stroke()}
+  g.restore();
+}
+function route(x0,y0,x1,y1){ // 走线只用直线和 45°
+  const dx=x1-x0,dy=y1-y0,d=Math.min(Math.abs(dx),Math.abs(dy)),sx=Math.sign(dx),sy=Math.sign(dy);
+  return [[x0,y0],Math.abs(dx)>Math.abs(dy)?[x0+sx*(Math.abs(dx)-d),y0]:[x0,y0+sy*(Math.abs(dy)-d)],[x1,y1]];
+}
+function partial(g,pts,p){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);L+=l}
+  let left=L*p;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length&&left>0;i++){const l=seg[i-1],k=l?Math.min(1,left/l):1;g.lineTo(pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k);left-=l}g.stroke()}
+const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
+/* S: {done:[{c,t0}], pending:[{c,k,on,lock,sel}], b6, now, names} */
+function draw(cv,S,o){
+  o=o||{};const dpr=o.w?1:Math.min(2,window.devicePixelRatio||1),W=o.w||cv.clientWidth,H=o.h||cv.clientHeight;if(!W)return [];
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const sc=Math.min(W/((LON1-LON0)*KX),H/(LAT1-LAT0)),ox=(W-(LON1-LON0)*KX*sc)/2,oy=(H-(LAT1-LAT0)*sc)/2,X=(lon)=>ox+(lon-LON0)*KX*sc,Y=(lat)=>oy+(LAT1-lat)*sc;
+  const u=Math.max(.55,Math.min(1.15,sc/70)),mini=W<300,now=S.now||0;
+  g.lineJoin='round';g.lineCap='round';
+  // 陆地：本岛一块安静的色块，邻近的陆地只留一点影子
+  LAND.forEach(L=>{g.beginPath();L.p.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.closePath();g.fillStyle=L.g?C.land:'rgba(39,66,95,.42)';g.fill();
+    if(L.g&&!mini){g.strokeStyle='rgba(255,248,236,.1)';g.lineWidth=1;g.stroke()}});
+  // 每个已揭晓项目的落点：离城市太近就往外挪一点，免得压住
+  const cityMW=CITY.map(()=>0),cityAt=CITY.map(()=>1e12),boxes=[];
+  const M=S.done.map(d=>{const cy=CITY[d.c.city],cx=X(cy[3]),cyy=Y(cy[2]);let x=X(d.c.lon),y=Y(d.c.lat);const dx=x-cx,dy=y-cyy,dist=Math.hypot(dx,dy),min=26*u;
+    if(dist<min){const k=dist<1?[-.7,-.7]:[dx/dist,dy/dist];x=cx+k[0]*min;y=cyy+k[1]*min}return {d,x,y,cx,cy:cyy}});
+  // 走线：先亮着流过去，到了之后退成一条细线
+  M.forEach(m=>{if(!m.d.c.built)return;const p=ease((now-m.d.t0-380)/800);if(p<=0)return;
+    g.strokeStyle=p<1?C.lamp:'rgba(243,220,151,.34)';g.lineWidth=(p<1?1.8:1)*(mini?.7:1);partial(g,route(m.x,m.y,m.cx,m.cy),p);
+    const q=ease((now-m.d.t0-1000)/520);cityMW[m.d.c.city]+=m.d.c.mw*q;if(q>0)cityAt[m.d.c.city]=Math.min(cityAt[m.d.c.city],m.d.t0+1000)});
+  if(S.b6){g.strokeStyle=C.signal;g.lineWidth=mini?1:1.4;g.setLineDash(mini?[3,3]:[2,5]);g.beginPath();g.moveTo(X(-3.95),Y(54.82));g.lineTo(X(-1.5),Y(55.98));g.stroke();g.setLineDash([]);
+    if(!mini){g.fillStyle=C.signal;g.font='500 10px Inter,sans-serif';g.textAlign='left';g.textBaseline='middle';g.fillText('B6',X(-1.5)+7,Y(55.98)-1)}}
+  // 城市：没电是一个小点，有电是一盏灯
+  CITY.forEach((c,i)=>{const x=X(c[3]),y=Y(c[2]),mw=cityMW[i],r=mw>0?Math.min(20,3+Math.sqrt(mw)*.36)*u*(mini?.8:1):(mini?1.2:2);
+    if(mw>0){const pulse=(now-cityAt[i])/900;if(pulse>0&&pulse<1&&!mini){g.beginPath();g.arc(x,y,r+pulse*16,0,6.283);g.strokeStyle=`rgba(243,220,151,${.55*(1-pulse)})`;g.lineWidth=1;g.stroke()}
+      g.beginPath();g.arc(x,y,r,0,6.283);g.fillStyle=C.lamp;g.fill();boxes.push([x-r,y-r,r*2,r*2])}
+    else{g.beginPath();g.arc(x,y,r,0,6.283);g.fillStyle='rgba(255,248,236,.4)';g.fill()}
+    c._x=x;c._y=y;c._r=r;c._on=mw>0});
+  // 项目：建成的立在一个小节点上，烂尾的留一块空地
+  const gs=(mw)=>Math.max(6.5,Math.min(11.5,4.5+Math.sqrt(mw)/4))*u*(mini?.8:1);
+  M.forEach(m=>{const c=m.d.c,p=ease((now-m.d.t0)/520),s=gs(c.mw);if(p<=0)return;
+    if(c.built){g.beginPath();g.arc(m.x,m.y,mini?1.6:2.6,0,6.283);g.fillStyle=C.bg;g.fill();g.strokeStyle=C.ink;g.lineWidth=1.2;g.stroke();glyph(g,c.t,m.x,m.y-(mini?2:3.5),s,p);boxes.push([m.x-s,m.y-s*2.2,s*2,s*2.6])}
+    else{const q=s*.75;g.globalAlpha=.6*p;g.strokeStyle=C.ink;g.lineWidth=1;g.setLineDash([2,3]);g.strokeRect(m.x-q,m.y-q,q*2,q*2);g.setLineDash([]);
+      g.beginPath();g.moveTo(m.x-q*.4,m.y-q*.4);g.lineTo(m.x+q*.4,m.y+q*.4);g.moveTo(m.x+q*.4,m.y-q*.4);g.lineTo(m.x-q*.4,m.y+q*.4);g.stroke();g.globalAlpha=1;boxes.push([m.x-q,m.y-q,q*2,q*2])}});
+  // 待批的节点：外圈越满，越可能建成
+  const placed=[],R0=12;
+  (S.pending||[]).forEach(p=>{let x=X(p.c.lon),y=Y(p.c.lat);for(let i=0;i<8;i++){if(placed.some(q=>Math.hypot(q[0]-x,q[1]-y)<R0*2+8)){if(x+R0*3.5<W)x+=R0*2+8;else y+=R0*2+8}else break}placed.push([x,y,p.k]);boxes.push([x-R0-4,y-R0-4,R0*2+8,R0*2+8]);
+    const ax=X(p.c.lon),ay=Y(p.c.lat);if(x!==ax||y!==ay){g.strokeStyle='rgba(255,248,236,.4)';g.lineWidth=1;g.beginPath();g.moveTo(ax,ay);g.lineTo(x,y);g.stroke();g.beginPath();g.arc(ax,ay,1.5,0,6.283);g.fillStyle=C.ink;g.fill()}
+    if(p.sel){g.beginPath();g.arc(x,y,R0+6,0,6.283);g.strokeStyle='rgba(255,248,236,.9)';g.lineWidth=1;g.stroke()}
+    g.beginPath();g.arc(x,y,R0,0,6.283);
+    if(p.lock){g.fillStyle='rgba(30,53,80,.6)';g.fill();g.strokeStyle='rgba(255,248,236,.28)';g.lineWidth=1;g.setLineDash([2,3]);g.stroke();g.setLineDash([]);g.globalAlpha=.3;glyph(g,p.c.t,x,y+(p.c.t<=1?6.5:4.5),p.c.t<=1?4.2:5.6,1);g.globalAlpha=1;return}
+    g.fillStyle=p.on?C.lamp:C.bg;g.fill();
+    if(!p.on){g.strokeStyle='rgba(255,248,236,.2)';g.lineWidth=2.5;g.stroke();g.beginPath();g.arc(x,y,R0,-Math.PI/2,-Math.PI/2+6.283*PBUILD[p.c.st]);g.strokeStyle=C.lamp;g.lineWidth=2.5;g.stroke()}
+    glyph(g,p.c.t,x,y+(p.c.t<=1?6.5:4.5),p.c.t<=1?4.2:5.6,1,p.on?C.bg:null);
+    if(p.on){g.beginPath();g.arc(x+R0*.75,y-R0*.75,4.2,0,6.283);g.fillStyle=C.spark;g.fill();g.strokeStyle=C.bg;g.lineWidth=1.5;g.stroke()}});
+  // 城市名：亮了才出现（另留三个地标帮人认位置），并且自己找一个不压东西的位置
+  if(!mini&&S.names!==false){const size=o.w?15:11.5;
+    CITY.forEach(c=>{if(!c._on&&!c[5])return;const s=c[lang==='zh'?0:1];g.font=`${c._on?600:400} ${size}px "Noto Sans SC",Inter,sans-serif`;const w=g.measureText(s).width,h=size+4,d=c._r+6;
+      const opts=[[c._x+d,c._y-h/2,'left',c._x+d],[c._x-d-w,c._y-h/2,'left',c._x-d-w],[c._x-w/2,c._y+d-2,'left',c._x-w/2],[c._x-w/2,c._y-d-h+2,'left',c._x-w/2]];
+      let pick=opts.find(b=>b[0]>2&&b[0]+w<W-2&&!boxes.some(q=>hit([b[0],b[1],w,h],q)))||opts[0];boxes.push([pick[0],pick[1],w,h]);
+      g.textAlign='left';g.textBaseline='middle';g.lineWidth=3;g.strokeStyle=C.bg;g.globalAlpha=.85;g.strokeText(s,pick[0],pick[1]+h/2);g.globalAlpha=1;g.fillStyle=c._on?C.ink:'rgba(185,196,207,.6)';g.fillText(s,pick[0],pick[1]+h/2)})}
+  return placed;
+}
+function scene(){const R=G.rounds[G.i];return {done:G.done,now:G.now,b6:R.scotRule,pending:G.phase==='pick'?R.hand.map((c,k)=>({c,k,on:R.sel.has(k),lock:!can(R,c),sel:G.sel===k})):[]}}
+function paint(){if(!G){pins=draw($('#map'),{done:[],now:0,pending:[]});return}if(G.phase!=='end')pins=draw($('#map'),scene())}
+let raf=0;function animate(until){cancelAnimationFrame(raf);const t0=performance.now()-G.now;const f=(ts)=>{G.now=ts-t0;paint();if(G.now<until)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+window.addEventListener('resize',()=>{paint();if(G&&G.phase==='end')trio();if(G&&G.sel!=null)place(G.sel)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paint);
+
+/* ── 界面 ── */
+function applyLang(){
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=lang==='zh'?'点亮英国 · 电网排队小游戏':'Light up Britain · a GB grid queue game';
+  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=t(e.dataset.t)});$('#lang').textContent=t('langBtn');
+  $('#map').setAttribute('aria-label',lang==='zh'?'英国地图：圆点是排队的项目，亮起的圆是有电的城市':'Map of Great Britain: dots are queued projects, lit discs are powered cities');
+  if(G){if(G.phase==='end')finish(true);else{hud();if(G.sel!=null)showCard(G.sel)}}paint();
+}
+$('#lang').onclick=()=>{lang=lang==='zh'?'en':'zh';try{localStorage.setItem('gbq-lang',lang)}catch(e){}applyLang()};
+$('#lock').innerHTML=reaiLockup({h:28,ray:'#FFF8EC',cap:'#FFF8EC',txt:'#FFF8EC'});
+
+function start(){
+  const seed=1+Math.floor(Math.random()*1e9);G={seed,rounds:deal(seed),i:0,done:[],phase:'pick',now:0,sel:null,tip:null};
+  $('#intro').style.display='none';$('#end').style.display='none';$('#stage').style.display='';$('#shareImg').style.display='none';$('#hud').classList.add('show');hideCard();hud();
+}
+function shown(f){return gwf(sum(G.done.filter(d=>G.now>=d.t0+(d.c.built?1000:300)).map(d=>d.c),f))}
+function hud(){
+  const R=G.rounds[G.i],u=used(R);
+  $('#yr').textContent=YEARS[G.i];$('#dots').innerHTML=YEARS.map((y,i)=>`<i class="${i<G.i?'f':i===G.i?'c':''}"></i>`).join('');
+  $('#bud i').style.width=(u.b/R.budget*100)+'%';$('#budT').innerHTML=t('left',fmt(R.budget-u.b),fmt(R.budget));
+  $('#b6Box').style.display=R.scotRule?'block':'none';$('#b6 i').style.width=Math.min(100,u.s/R.scot*100)+'%';$('#b6T').innerHTML=t('left',fmt(R.scot-u.s),fmt(R.scot));
+  $('#gwOn').textContent=shown(c=>c.built);$('#gwOff').textContent=shown(c=>!c.built);
+  $('#tip').innerHTML=G.tip!=null?G.tip:(G.phase==='pick'?(G.sel!=null&&G.i===0?t('tipSel'):t('tip')[G.i]):'');
+  const b=$('#next');b.disabled=G.phase==='build';b.textContent=G.phase==='pick'?t('next'):G.phase==='build'?t('wait'):G.i<3?t('nextY'):t('toEnd');
+  paint();
+}
+function place(k){ // 桌面上，卡片贴着被点的圆点放
+  const el=$('#card');if(phone()){el.style.left=el.style.top='';return}
+  const p=pins.find(q=>q[2]===k);if(!p)return;const b=$('#map').getBoundingClientRect(),w=300,h=el.offsetHeight||380;
+  let x=b.left+p[0]+26,y=b.top+p[1]-h/2;if(x+w>window.innerWidth-12)x=b.left+p[0]-26-w;x=Math.max(12,x);y=Math.max(12,Math.min(window.innerHeight-h-12,y));
+  el.style.left=x+'px';el.style.top=y+'px';
+}
+function showCard(k){
+  const R=G.rounds[G.i],c=R.hand[k],el=$('#card'),ok=can(R,c),on=R.sel.has(k),p=Math.round(PBUILD[c.st]*100);G.sel=k;
+  let why='';if(ok&&!on&&!fits(R,[...R.sel,k])){const u=used(R);why=u.b+c.mw>R.budget?t('noBud'):t('noScot')}
+  el.innerHTML=`<div class="pic"><svg class="art"><use href="#a${c.t}"/></svg></div><div class="in"><button class="x" aria-label="close">×</button><span class="label">${t('tech')[c.t]}</span><h3></h3><p class="site"></p>
+    <div class="big">${fmt(c.mw)}<small>MW</small></div><p class="h">${homesTxt(c)}</p>
+    <div class="odds"><div class="row"><span>${t('stage')[c.st]} · ${t('odds')}</span><b>${p}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>
+    <div class="act">${ok?`<button class="go${on?' line':''}" id="okBtn"${why?' disabled':''}>${on?t('undo'):t('ok')}</button><span>${why}</span>`:`<span>${t('locked')}</span>`}</div></div>`;
+  el.querySelector('h3').textContent=c.name;el.querySelector('.site').textContent=t('site',c);el.classList.add('open');place(k);
+  el.querySelector('.x').onclick=()=>{hideCard();hud()};
+  const b=el.querySelector('#okBtn');if(b)b.onclick=()=>{if(R.sel.has(k))R.sel.delete(k);else if(fits(R,[...R.sel,k]))R.sel.add(k);hideCard();hud()};
+}
+function hideCard(){$('#card').classList.remove('open');if(G)G.sel=null}
+$('#map').addEventListener('click',(e)=>{if(!G||G.phase!=='pick')return;const b=e.target.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  let best=-1,bd=24;pins.forEach(p=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=p[2]}});if(best<0){hideCard();hud();return}G.tip=null;G.sel=best;hud();showCard(best)});
+window.addEventListener('scroll',()=>{if(G&&G.sel!=null)place(G.sel)},{passive:true});
+
+$('#next').onclick=()=>{
+  const R=G.rounds[G.i];
+  if(G.phase==='pick'){ // 年底：一个一个立起来，或者变成空地
+    hideCard();G.phase='build';const order=[...R.sel].sort((x,y)=>R.hand[y].lat-R.hand[x].lat),step=calm()?0:1000,base=G.now+250;
+    order.forEach((k,n)=>{G.done.push({c:R.hand[k],t0:base+n*step})});
+    const end=base+order.length*step+(order.length?1100:0),nb=order.filter(k=>R.hand[k].built).length;
+    G.tip='';hud();const tick=setInterval(()=>{if(!G||G.phase!=='build'){clearInterval(tick);return}$('#gwOn').textContent=shown(c=>c.built);$('#gwOff').textContent=shown(c=>!c.built)},100);
+    if(calm())G.now=end;animate(end+950);
+    setTimeout(()=>{G.phase='after';G.tip=order.length?t('tipDone',nb,order.length-nb):t('tipNone');hud()},calm()?0:end-G.now+40);
+  }else if(G.phase==='after'){if(G.i<3){G.i++;G.phase='pick';G.tip=null;hud()}else finish()}
+};
+
+let END=null;
+function trio(){const still=(cs)=>({done:cs.map(c=>({c,t0:-1e9})),now:1e9,b6:true,names:false});draw($('#mA'),still(END.A));draw($('#mM'),still(END.mine));draw($('#mB'),still(END.B))}
+function finish(redraw){
+  G.phase='end';cancelAnimationFrame(raf);$('#hud').classList.remove('show');hideCard();
+  const mine=G.done.map(d=>d.c),A=G.rounds.map(R=>botPick(R,(x,y)=>x.year-y.year)).flat(),B=G.rounds.map(R=>botPick(R,(x,y)=>x.st-y.st||x.year-y.year)).flat();END={mine,A,B};
+  const st=(cs)=>({on:sum(cs,c=>c.built),off:sum(cs,c=>!c.built)}),sm=st(mine),sa=st(A),sb=st(B),vd=sm.on>sb.on?3:sm.on===sb.on?2:sm.on>=sa.on?1:0;
+  $('#stage').style.display='none';$('#end').style.display='block';$('#verdict').textContent=t('verdict')[vd];$('#why').innerHTML=t('why');$('#copyMsg').textContent='';
+  [['#sA',sa],['#sM',sm],['#sB',sb]].forEach(x=>{$(x[0]).innerHTML=`<span>${t('sOn')}<b>${gwf(x[1].on)}<small>GW</small></b></span><span>${t('sOff')}<b>${gwf(x[1].off)}<small>GW</small></b></span>`});
+  requestAnimationFrame(trio);
+  makeShare(t('verdict')[vd],sm);if(!redraw)window.scrollTo({top:0,behavior:'smooth'});
+}
+/* 分享图：1080×1350 的 PNG */
+async function makeShare(verdict,sm){
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const g=cv.getContext('2d');
+  try{await Promise.all([document.fonts.load('900 80px "Noto Serif SC"',verdict+t('title')),document.fonts.load('500 34px "Noto Sans SC"',t('sOn')+t('sOff')),document.fonts.load('600 80px Inter','0123456789.GW')])}catch(e){}
+  const serif='"Noto Serif SC","Songti SC",serif',sans='"Noto Sans SC","PingFang SC",sans-serif',lat='Inter,"Noto Sans SC",sans-serif';
+  g.fillStyle='#1E3550';g.fillRect(0,0,1080,1350);
+  const mp=document.createElement('canvas');draw(mp,{done:END.mine.map(c=>({c,t0:-1e9})),now:1e9,b6:true},{w:640,h:980});g.drawImage(mp,452,232);
+  g.textBaseline='alphabetic';g.textAlign='left';
+  g.fillStyle='#8FD3E0';g.font='500 22px '+lat;g.fillText('2027 — 2030',74,228);
+  g.fillStyle='#F3DC97';g.font='900 100px '+serif;g.fillText(t('title'),70,340);
+  g.fillStyle='#FFF8EC';g.font='700 38px '+sans;(lang==='zh'?verdict.split(/(?<=，)/):verdict.split(/(?<=,)\s*/)).forEach((x,i)=>g.fillText(x,72,430+i*56));
+  const stat=(y,lab,v,col)=>{g.fillStyle='#B9C4CF';g.font='500 24px '+sans;g.fillText(lab,72,y);g.fillStyle=col;g.font='600 92px '+lat;g.fillText(v,68,y+92);const w=g.measureText(v).width;g.fillStyle='#B9C4CF';g.font='400 28px '+lat;g.fillText('GW',68+w+12,y+92)};
+  stat(640,t('sOn'),gwf(sm.on),'#F3DC97');stat(810,t('sOff'),gwf(sm.off),'#FFF8EC');
+  g.strokeStyle='rgba(255,248,236,.22)';g.lineWidth=2;g.beginPath();g.moveTo(72,1250);g.lineTo(1008,1250);g.stroke();
+  g.font='500 22px '+lat;g.fillStyle='#B9C4CF';g.fillText('REAI Lab',72,1296);g.textAlign='right';g.font='500 22px '+lat;g.fillText('reailab-works.github.io/uk-grid-map/light-up',1008,1296);
+  G.shareCv=cv;const put=()=>{try{$('#shareImg').src=cv.toDataURL('image/png')}catch(e){}};
+  const im=new Image();im.onload=()=>{g.drawImage(im,72,70,im.width*64/im.height,64);put()};im.onerror=put;
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(reaiLockup({ray:'#FFF8EC',cap:'#FFF8EC',txt:'#FFF8EC'}).replace('<svg ','<svg width="630" height="256" '));
+}
+$('#copyImg').onclick=async()=>{
+  try{const b=await new Promise(ok=>G.shareCv.toBlob(ok,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('#copyMsg').textContent=t('copied')}
+  catch(e){$('#copyMsg').textContent=t('copyFail');$('#shareImg').style.cssText='display:block;width:100%;max-width:340px;margin-top:14px;border:1px solid rgba(255,248,236,.18)'}
+};
+$('#start').onclick=start;$('#again').onclick=start;
+applyLang();
+})();
+</script>
+</body>
+</html>
